@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Booking Lapangan GOR.        Kami melayani siapa yang booking duluan hari ini.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{
+  background: #000000;
+  min-height: 100vh;
+  padding: 20px 12px
+}
+.kotak{
+  max-width:420px;
+  margin:0 auto;
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 4px 12px #00000020
+}
+.foto-langkah{
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.foto-berhasil{
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+h3{text-align:center;margin-bottom:16px;color:#d63031}
+label{display:block;margin-top:10px;margin-bottom:4px;font-weight:bold}
+input{width:100%;padding:11px;border:2px solid #098CE3;border-radius:10px;font-size:15px}
+.tombol{width:100%;padding:13px;margin-top:18px;border:none;border-radius:10px;background:#098CE3;color:#fff;font-weight:bold;font-size:16px;cursor:pointer}
+.langkah{display:none}
+.langkah.aktif{display:block}
+#halamanBerhasil{
+  display:none;
+}
+</style>
+</head>
+<body>
+<div class="kotak">
+  <!-- Langkah 1 -->
+  <div class="langkah aktif" id="langkah1">
+    <img class="foto-langkah" src="https://cdn.phototourl.com/anon/2026-11-26-d0b8e03d-2f7f-4335-bbfb-15c964e2eebc.jpg" alt="Logo Olahraga 1">
+    <h3>⚠️MOHON DI BACA DAN DI CERMATI SAMPE BAWAH‼️<br>Booking jadwal wajib di isi</h3>
+    <p style="text-align:center;margin-bottom:15px"></p>
+    <label>➡️ Nama</label>
+    <input type="text" id="nama" placeholder="Masukkan Nama Anda">
+    <button class="tombol" onclick="cekLanjut(2)">LANJUT </button>
+  </div>
+
+  <!-- Langkah 2 -->
+  <div class="langkah" id="langkah2">
+    <img class="foto-langkah" src="https://cdn.phototourl.com/anon/2026-11-27-76e66573-b888-4a38-a9ae-65850786b330.jpg" alt="Logo Olahraga 2">
+    <h3>📅 Tanggal Booking</h3>
+    <label>➡️ Tanggal</label>
+    <input type="text" id="tanggal" placeholder="Contoh: 22 November 2027">
+    <button class="tombol" onclick="cekLanjut(3)">LANJUT </button>
+  </div>
+
+  <!-- Langkah 3 -->
+  <div class="langkah" id="langkah3">
+    <img class="foto-langkah" src="https://cdn.phototourl.com/anon/2026-11-27-e18ead75-a551-4aa6-95d8-7f22cc4a6827.jpg" alt="Logo Olahraga 3">
+    <h3>⏰ Mulai Booking</h3>
+    <label>➡️ Mulai main / sampai jam</label>
+    <input type="text" id="jam" placeholder="Contoh: 19.00 - 21.00">
+    <button class="tombol" onclick="cekLanjut(4)">LANJUT </button>
+  </div>
+
+  <!-- Langkah 4 -->
+  <div class="langkah" id="langkah4">
+    <img class="foto-langkah" src="https://cdn.phototourl.com/anon/2026-11-27-6d9a0785-05c9-420c-9bc5-b2dffd9696ba.jpg" alt="Logo Olahraga 4">
+    <h3>🏸 Jam Booking</h3>
+    <label>➡️ Main berapa jam</label>
+    <input type="text" id="durasi" placeholder="Contoh: 2 Jam">
+    <button class="tombol" onclick="cekLanjut(5)">LANJUT </button>
+  </div>
+
+  <!-- Langkah 5 -->
+  <div class="langkah" id="langkah5">
+    <img class="foto-langkah" src="https://cdn.phototourl.com/anon/2026-11-27-b39fcb69-e6f7-40ae-9418-b5df01fe3200.jpg" alt="Logo Olahraga 5">
+    <h3>✅ Konfirmasi</h3>
+    <label>➡️ Booking berapa lapangan</label>
+    <input type="text" id="lapangan" placeholder="Contoh: 2 Lapangan">
+    <button class="tombol" onclick="kirimBooking()">KIRIM BOOKING</button>
+  </div>
+
+  <!-- Halaman Terkirim -->
+  <div id="halamanBerhasil">
+    <img class="foto-berhasil" src="https://cdn.phototourl.com/anon/2026-11-27-54710903-0ffd-4ff7-8566-b780a8c7e0d8.png" alt="Olahraga Terkirim">
+    <h3>✅ BOOKING BERHASIL DIKIRIM!</h3>
+    <p style="text-align:center;margin-bottom:15px">Terima kasih, data booking anda sudah kami terima ✔</p>
+  </div>
+</div>
+
+<script>
+const TOKEN_BOT = "7369020772:AAHDY1cM6sIlsLZ7LfzJLnh0TQCJnWuvkpA";
+const CHAT_ID = "7431131436";
+
+function lanjutKeLangkah(nomor){
+  document.querySelectorAll('.langkah').forEach(el=>el.classList.remove('aktif'));
+  document.getElementById('langkah'+nomor).classList.add('aktif');
+}
+
+function cekLanjut(tujuan){
+  const nama = document.getElementById("nama").value.trim();
+  const tanggal = document.getElementById("tanggal").value.trim();
+  const jam = document.getElementById("jam").value.trim();
+  const durasi = document.getElementById("durasi").value.trim();
+
+  if(tujuan === 2 && nama === ""){
+    alert("Kolom Nama wajib diisi!");
+    return;
+  }
+  if(tujuan === 3 && tanggal === ""){
+    alert("Kolom Tanggal wajib diisi!");
+    return;
+  }
+  if(tujuan === 4 && jam === ""){
+    alert("Kolom Jam wajib diisi!");
+    return;
+  }
+  if(tujuan === 5 && durasi === ""){
+    alert("Kolom Durasi wajib diisi!");
+    return;
+  }
+  lanjutKeLangkah(tujuan);
+}
+
+function kirimBooking(){
+  const nama = document.getElementById("nama").value.trim();
+  const tanggal = document.getElementById("tanggal").value.trim();
+  const jam = document.getElementById("jam").value.trim();
+  const durasi = document.getElementById("durasi").value.trim();
+  const lapangan = document.getElementById("lapangan").value.trim();
+
+  if(!nama || !tanggal || !jam || !durasi || !lapangan){
+    alert("Semua kolom wajib diisi!");
+    return;
+  }
+
+  const pesan = `📋 DATA BOOKING GOR PENGADEGAN
+➡️ Nama : ${nama}
+
+➡️ Tanggal : ${tanggal}
+
+➡️ Mulai main : ${jam}
+
+➡️ Main berapa jam : ${durasi}
+
+➡️ Booking lapangan : ${lapangan}`;
+
+  fetch(`https://api.telegram.org/bot${TOKEN_BOT}/sendMessage`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      chat_id: CHAT_ID,
+      text: pesan
+    })
+  }).then(res=>res.json()).then(hasil=>{
+    if(hasil.ok){
+      document.querySelectorAll('.langkah').forEach(el=>el.classList.remove('aktif'));
+      document.getElementById('halamanBerhasil').style.display = 'block';
+    }else{
+      alert("❌ Gagal kirim, cek Token & Chat ID!");
+    }
+  })
+}
+</script>
+</body>
+</html>
